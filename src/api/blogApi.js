@@ -1,6 +1,9 @@
 import axios from "axios";
 
-const api = axios.create({ baseURL: "http://localhost:3001", timeout: 8000 });
+const api = axios.create({
+  baseURL: "https://blog-api-e0zu.onrender.com",
+  timeout: 60000,
+});
 
 export const getBlogs = (q = "") =>
   api

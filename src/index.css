@@ -3,6 +3,7 @@
    Replace the whole of src/index.css with this file.
    Needs src/hooks/usePointerFx.js + updated App.jsx for the
    cursor-reactive effects (everything else is pure CSS).
+   Blog photos now keep their original colours.
    ============================================================ */
 
 :root {
@@ -295,21 +296,6 @@ body::after {
   object-fit: cover;
   border-bottom: 2px solid var(--line);
 }
-.card img { filter: grayscale(1) contrast(1.15); transition: filter 0.5s; }
-/* Duotone "ink" layer over the photo; fades on hover to reveal full colour */
-.card-link:has(img)::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  aspect-ratio: 16 / 9;
-  z-index: 1;
-  pointer-events: none;
-  background: var(--tone, var(--pink));
-  mix-blend-mode: multiply;
-  transition: opacity 0.5s;
-}
 .placeholder {
   display: grid;
   place-items: center;
@@ -364,8 +350,6 @@ body::after {
 @media (hover: hover) {
   .card:hover { --lift: -8px; box-shadow: 8px 8px 0 var(--shade), 15px 15px 0 var(--tone, var(--pink)); }
   .card:hover::after { opacity: 1; }
-  .card:hover img { filter: none; }
-  .card:hover .card-link::before { opacity: 0; }
   .card:hover h3 { text-decoration-color: var(--tone, var(--pink)); }
 }
 
@@ -461,11 +445,8 @@ body::after {
   border: 3px solid var(--line);
   border-radius: 18px;
   box-shadow: 10px 10px 0 var(--shade2);
-  filter: grayscale(0.85) contrast(1.1);
-  transition: filter 0.5s;
   animation: reveal 1s var(--ease) both;
 }
-.cover:hover { filter: none; }
 .content { font-size: 1.18rem; line-height: 1.85; display: grid; gap: 1.2rem; max-width: 66ch; }
 .content p:first-child::first-letter {
   float: left;
