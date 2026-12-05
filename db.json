@@ -1,0 +1,54 @@
+{
+  "blogs": [
+    {
+      "id": 1,
+      "title": "Why I started writing every morning",
+      "author": "Aarav Mehta",
+      "category": "Lifestyle",
+      "imageUrl": "https://picsum.photos/seed/morning/900/500",
+      "videoUrl": "",
+      "content": "Ten minutes of writing before I open my phone changed how my days feel.\nI don't write anything clever. I write what I'm worried about, what I'm looking forward to, and one thing I want to finish today.\nAfter a month, the pages started to show patterns I'd never have noticed otherwise.",
+      "createdAt": "2026-08-01T07:30:00.000Z"
+    },
+    {
+      "id": 2,
+      "title": "A beginner's map of React hooks",
+      "author": "Sana Iyer",
+      "category": "Technology",
+      "imageUrl": "https://picsum.photos/seed/hooks/900/500",
+      "videoUrl": "https://www.youtube.com/watch?v=O6P86uwfdR0",
+      "content": "useState keeps values. useEffect runs side effects. useRef holds things that should not trigger a re-render.\nStart with these three and you can build most small apps.\nWhen state logic gets tangled, reach for useReducer.",
+      "createdAt": "2026-08-10T10:15:00.000Z"
+    },
+    {
+      "id": 3,
+      "title": "Three days in Hampi",
+      "author": "Rohan Das",
+      "category": "Travel",
+      "imageUrl": "https://picsum.photos/seed/hampi/900/500",
+      "videoUrl": "",
+      "content": "Hampi rewards slow travel. Rent a cycle, start before sunrise, and let the boulders do the talking.\nThe Virupaksha temple at dawn is worth the early alarm.\nCarry water. Carry more water than you think.",
+      "createdAt": "2026-08-18T16:45:00.000Z"
+    },
+    {
+      "id": 4,
+      "title": "How to study for exams without burning out",
+      "author": "Meera Nair",
+      "category": "Education",
+      "imageUrl": "https://picsum.photos/seed/study/900/500",
+      "videoUrl": "",
+      "content": "Short, focused sessions beat long, tired ones. Study for 40 minutes, then rest for 10.\nWrite down what you remember before you check your notes. It feels harder, but it sticks better.\nSleep is part of studying. Your brain files things away while you rest.",
+      "createdAt": "2026-08-22T09:00:00.000Z"
+    },
+    {
+      "id": 5,
+      "title": "The 20-minute weeknight dal",
+      "author": "Kavya Rao",
+      "category": "Food",
+      "imageUrl": "https://picsum.photos/seed/dal/900/500",
+      "videoUrl": "",
+      "content": "Rinse the lentils, then pressure cook them with turmeric and salt for three whistles.\nWhile they cook, heat ghee and crackle cumin, garlic and dried red chilli.\nPour the tempering over the dal, add a squeeze of lemon, and serve with hot rice.",
+      "createdAt": "2026-08-25T19:20:00.000Z"
+    }
+  ]
+}
