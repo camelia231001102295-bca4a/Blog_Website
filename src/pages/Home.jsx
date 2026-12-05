@@ -11,11 +11,11 @@ import EmptyState from "../components/EmptyState";
 
 export default function Home() {
   const [search, setSearch] = useLocalStorage("inkwell-search", "");
+  const [savedOnly, setSavedOnly] = useLocalStorage("inkwell-saved-only", false);
   const debounced = useDebounce(search, 400);
   const [blogs, setBlogs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [savedOnly, setSavedOnly] = useState(false);
   const { bookmarks } = useApp();
 
   const load = useCallback(async () => {
@@ -38,6 +38,14 @@ export default function Home() {
 
   return (
     <>
+      {savedOnly && (
+        <div style={{ marginBottom: "1rem" }}>
+          <button className="btn ghost" onClick={() => setSavedOnly(false)}>
+            ← All posts
+          </button>
+        </div>
+      )}
+
       <section className="hero">
         <h1>
           Write it down. <span className="mark">Share it out.</span>
@@ -62,7 +70,9 @@ export default function Home() {
             ★ Saved ({bookmarks.length})
           </button>
           {!loading && !error && (
-            <span className="muted">{shown.length} {shown.length === 1 ? "post" : "posts"}</span>
+            <span className="muted">
+              {shown.length} {shown.length === 1 ? "post" : "posts"}
+            </span>
           )}
         </div>
       </section>
@@ -72,7 +82,13 @@ export default function Home() {
 
       {!loading && !error && shown.length === 0 && (
         <EmptyState
-          title={debounced ? `No posts match "${debounced}"` : savedOnly ? "Nothing saved yet" : "No blogs yet"}
+          title={
+            debounced
+              ? `No posts match "${debounced}"`
+              : savedOnly
+              ? "Nothing saved yet"
+              : "No blogs yet"
+          }
           text={
             debounced
               ? "Try a different keyword, or clear the search."
@@ -81,8 +97,15 @@ export default function Home() {
               : "Be the first to publish something."
           }
         >
-          {!debounced && !savedOnly && <Link className="btn" to="/add">Write a post</Link>}
-          {debounced && <button className="btn" onClick={() => setSearch("")}>Clear search</button>}
+          {!debounced && !savedOnly && (
+            <Link className="btn" to="/add">Write a post</Link>
+          )}
+          {debounced && (
+            <button className="btn" onClick={() => setSearch("")}>Clear search</button>
+          )}
+          {savedOnly && !debounced && (
+            <button className="btn ghost" onClick={() => setSavedOnly(false)}>Show all posts</button>
+          )}
         </EmptyState>
       )}
 
